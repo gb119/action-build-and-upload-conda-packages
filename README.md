@@ -444,7 +444,7 @@ jobs:
 
 | Name | Description | Required/Optional | Default value |
 | ---------------- | ----------- | -------- | ------------- |
-| `meta_yaml_dir` | Path to the directory where the `meta.yaml` file is located. | Required | |
+| `meta_yaml_dir` | Path to the directory where the `meta.yaml` or `recipe.yaml` file is located. | Required | |
 | `upload` | Upload the built package to Anaconda. If set to `false`, the built package will not be uploaded to Anaconda.org. | Optional | `true` |
 | `overwrite` | Deprecated: passes `--force` to `anaconda upload` when true. Prefer an explicit `anaconda_upload_args: --force` when intentionally needed; removal planned for v3. | Optional | empty (no force) |
 | `mambabuild` | Deprecated: uses the installed Boa `conda mambabuild` plugin. Prefer the default `conda build` route; removal planned for v3. | Optional | `false` |
