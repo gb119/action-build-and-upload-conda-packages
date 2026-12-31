@@ -6,7 +6,7 @@ branding:
   color: "orange"
 inputs:
   meta_yaml_dir:
-    description: Path to the directory in the repository where the meta.yaml file is located.
+    description: Path to the directory in the repository where the meta.yaml or recipe.yaml file is located.
     required: true
   mambabuild:
     description: Deprecated compatibility input for building with the archived Boa mambabuild plugin; removal planned for v3.
@@ -193,7 +193,7 @@ runs:
         echo "Trigger event: $GITHUB_EVENT_NAME"
         echo "Associated commit SHA: $GITHUB_SHA"
         echo "::endgroup::"
-    - name: Checking if meta.yaml is in meta_yaml_dir
+    - name: Checking for a conda-build recipe
       id: checking-meta_yaml
       shell: bash -l {0}
       working-directory: ${{ inputs.meta_yaml_dir }}
@@ -201,12 +201,12 @@ runs:
         META_YAML_DIR: ${{ inputs.meta_yaml_dir }}
       run: |
         set -euo pipefail
-        echo "::group::Checking if the file meta.yaml exists"
-        if [ ! -f meta.yaml ]; then
-           echo "A meta.yaml file with the compilation instructions of the conda package was not found in $META_YAML_DIR."
+        echo "::group::Checking if meta.yaml or recipe.yaml exists"
+        if [ ! -f meta.yaml ] && [ ! -f recipe.yaml ]; then
+           echo "Neither a meta.yaml nor a recipe.yaml file with the compilation instructions of the conda package was found in $META_YAML_DIR."
            exit 1
         else
-           echo "A meta.yaml file with the compilation instructions of the conda package was found in $META_YAML_DIR."
+           echo "A meta.yaml or recipe.yaml file with the compilation instructions of the conda package was found in $META_YAML_DIR."
         fi
         echo "::endgroup::"
     - name: Packages compilation
